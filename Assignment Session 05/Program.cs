@@ -75,6 +75,205 @@
 
             #endregion
 
+
+
+
+
+            #endregion
+
+
+            #region 11 Main() Checklist
+
+
+            DeliveryUtilities.PrintSeparator();
+            DeliveryUtilities.PrintSystemTitle();
+            DeliveryUtilities.PrintSeparator();
+
+            StandardShipment shipment1 = new StandardShipment("SH001")
+            {
+                Description = "Laptop",
+                Weight = 3,
+                Destination = new DeliveryAddress("Cairo", "Nasr City", 10)
+            };
+
+            shipment1.UpdateDeliveryFee(100);
+
+            ExpressShipment shipment2 = new ExpressShipment("SH002")
+            {
+                Description = "Mobile",
+                Weight = 2,
+                ExtraFee = 30,
+                Destination = new DeliveryAddress("Giza", "Dokki", 15)
+            };
+
+            shipment2.UpdateDeliveryFee(150);
+
+            InternationalShipment shipment3 = new InternationalShipment("SH003")
+            {
+                Description = "Electronics",
+                Weight = 5,
+                Destination = new DeliveryAddress("Cairo", "Maadi", 20),
+                DestinationCountry = "USA",
+                CustomsFee = 200
+            };
+
+            shipment3.UpdateDeliveryFee(250);
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Assignment 04 - Delivery Center");
+            DeliveryUtilities.PrintSeparator();
+
+            DeliveryCenter center = new DeliveryCenter("Cairo Center");
+
+            center.AddShipment(shipment1);
+            center.AddShipment(shipment2);
+            center.AddShipment(shipment3);
+
+            center.PrintAllShipments();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Tracking Statuses");
+            DeliveryUtilities.PrintSeparator();
+
+            center.PrintTrackingStatuses();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Delivery Reports");
+            DeliveryUtilities.PrintSeparator();
+
+            DeliveryReport report = new DeliveryReport();
+
+            ITrackable[] trackableShipments =
+            {
+                shipment1,
+                shipment2,
+                shipment3
+            };
+
+            IInsurable[] insurableShipments =
+            {
+                shipment1,
+                shipment2,
+                shipment3
+            };
+
+            foreach (ITrackable shipment in trackableShipments)
+            {
+                report.PrintShipment(shipment);
+            }
+
+            foreach (IInsurable shipment in insurableShipments)
+            {
+                report.PrintInsurance(shipment);
+            }
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Task 1 - Object Copying");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment referenceShipment = shipment1;
+
+            Console.WriteLine(
+                $"Same Object: {ReferenceEquals(shipment1, referenceShipment)}"
+            );
+
+            Console.WriteLine(
+                $"Total Shipments: {Shipment.GetTotalShipmentsCreated()}"
+            );
+
+            Shipment copiedShipment = shipment1.CopyShipment();
+
+            Console.WriteLine(
+                $"Copy Is Same Object: {ReferenceEquals(shipment1, copiedShipment)}"
+            );
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Task 2 - Shallow Copy");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment shallowCopy = shipment1.ShallowCopy();
+
+            Console.WriteLine(
+                $"Same Shipment Object: {ReferenceEquals(shipment1, shallowCopy)}"
+            );
+
+            Console.WriteLine(
+                $"Same Delivery Address: {ReferenceEquals(shipment1.Destination, shallowCopy.Destination)}"
+            );
+
+            Console.WriteLine($"Original City: {shipment1.Destination.City}");
+
+            shallowCopy.Destination.City = "Alexandria";
+
+            Console.WriteLine($"Original City After Change: {shipment1.Destination.City}");
+
+            shipment1.Destination.City = "Cairo";
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Task 3 - Deep Copy");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment deepCopy = shipment1.DeepCopy();
+
+            Console.WriteLine(
+                $"Same Shipment Object: {ReferenceEquals(shipment1, deepCopy)}"
+            );
+
+            Console.WriteLine(
+                $"Same Delivery Address: {ReferenceEquals(shipment1.Destination, deepCopy.Destination)}"
+            );
+
+            Console.WriteLine($"Original City: {shipment1.Destination.City}");
+
+            deepCopy.Destination.City = "Giza";
+
+            Console.WriteLine($"Original City After Change: {shipment1.Destination.City}");
+            Console.WriteLine($"Deep Copy City: {deepCopy.Destination.City}");
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Task 4, 5, 6 - Static Members");
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine(
+                $"Total Shipments Created: {Shipment.TotalShipmentsCreated}"
+            );
+
+            Console.WriteLine(
+                $"GetTotalShipmentsCreated: {Shipment.GetTotalShipmentsCreated()}"
+            );
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Task 8 - Extension Methods");
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine(shipment1.GetSummary());
+            Console.WriteLine(shipment3.GetSummary());
+
+            Console.WriteLine(
+                $"SH001 Is Delivered: {shipment1.IsDelivered()}"
+            );
+
+            Console.WriteLine(
+                $"SH003 Is Delivered: {shipment3.IsDelivered()}"
+            );
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Task 9, 10 - Partial Class and Partial Method");
+            DeliveryUtilities.PrintSeparator();
+
+            shipment1.UpdateTrackingStatus("Out For Delivery");
+
+            Console.WriteLine(
+                $"Shipment Tracking Status: {shipment1.GetTrackingStatus()}"
+            );
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Final Shipment Counter");
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine(
+                $"Total Shipments Created: {Shipment.GetTotalShipmentsCreated()}"
+            );
             #endregion
 
         }
